@@ -3,7 +3,7 @@ const inputPassword = document.getElementById("password");
 const loginButton = document.getElementById("submit-login");
 const loginButtonFunction = (event) =>
   verifyLogin(event, inputEmail, inputPassword);
-let loggedUserId = "";
+let loggedUserId = null;
 let currentUser = {};
 let userData = [];
 

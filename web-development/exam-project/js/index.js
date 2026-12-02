@@ -1,11 +1,12 @@
 const flexContainer = document.getElementById("flex-container-dogs");
 const cards = document.getElementsByClassName("card");
 const seeMoreButton = document.getElementById("see-more");
-const loggedUserId = sessionStorage.getItem("loggedUserId");
+let loggedUserId = null;
 let dogData = [];
 let dogName = "";
 let dogAge = null;
 let dogImage = "img/placeholder.jpeg";
+let selectedDog = 0;
 
 async function fetchDogData() {
   try {
@@ -15,7 +16,7 @@ async function fetchDogData() {
 
     if (response.ok) {
       dogData = await response.json();
-      sessionStorage.setItem("dogData", dogData);
+      sessionStorage.setItem("dogData", JSON.stringify(dogData));
       return dogData;
     } else if (!response.ok) {
       throw new Error(
@@ -27,9 +28,11 @@ async function fetchDogData() {
   }
 }
 
-function createCard(data) {
+function createCard(data, favourites) {
   for (let i = 0; i < 8; i++) {
     const newCard = document.createElement("article");
+    const dogId = i + 1;
+
     newCard.classList.add("card");
 
     if (!dogData.length == 0) {
@@ -48,34 +51,116 @@ function createCard(data) {
               </div>         
               <p>Name: ${dogName}</p>
               <p>Age: ${dogAge}</p>
+              <p>ID: ${dogId}</p>
               <a href="adopt.html" class="btn adopt">Adopt now</a>`;
 
-    const adoptButton = newCard.children[3];
+    const adoptButton = newCard.children[4];
     const addFavourite = newCard.children[0].children[1];
 
     adoptButton.addEventListener(
       "click",
-      (event) => (selectedDog = retrieveDogData(event)),
+      (event) => (selectedDog = retrieveDogData(event, dogId)),
     );
 
-    addFavourite.addEventListener("click", (event) => addFavourites(event));
+    addFavourite.addEventListener("click", (event) =>
+      addFavourites(event, favourites),
+    );
 
     flexContainer.appendChild(newCard);
   }
 }
 
-function addFavourites(event) {
+// retrieve dog data when clicking on "Adopt now"
+function retrieveDogData(event) {
   event.preventDefault();
   const target = event.currentTarget;
+  const favouriteCard = target.parentElement;
+  dogId = parseInt(favouriteCard.children[3].innerText.substring(4));
 
-  if (loggedUserId != "") {
-    target.classList.toggle("bi-heart-fill");
+  sessionStorage.setItem("selectedDog", dogId);
+  window.location.href = "adopt.html";
+}
+
+// add or remove the clicked card from favourites associated with the logged user
+async function addFavourites(event, favourites) {
+  event.preventDefault();
+  const target = event.currentTarget;
+  const favouriteCard = target.parentElement.parentElement;
+  dogId = parseInt(favouriteCard.children[3].innerText.substring(4));
+
+  if (loggedUserId != null) {
+    if (favourites.includes(dogId)) {
+      target.classList.toggle("bi-heart");
+      favourites.splice(favourites.indexOf(dogId), 1);
+      favourites.sort(function (a, b) {
+        return a - b;
+      });
+    } else {
+      target.classList.toggle("bi-heart-fill");
+      favourites.push(dogId);
+      favourites.sort(function (a, b) {
+        return a - b;
+      });
+    }
+
+    try {
+      const response = await fetch(
+        `https://6af5ce66f6270fa08d68a71a.mockapi.io/pawsnpals/users/${loggedUserId}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ favourites: favourites }),
+        },
+      );
+      const updatedUserData = await response.json();
+    } catch (error) {
+      console.log(error.message);
+    }
   } else {
-    alert("Login to add dogs to favourites!");
+    const confirmed = confirm("Login to add dogs to favourites!");
+    if (confirmed) {
+      window.location.href = "login.html";
+    }
+  }
+}
+
+async function fetchLoggedUserFavourites() {
+  if (loggedUserId != null) {
+    try {
+      const response = await fetch(
+        `https://6af5ce66f6270fa08d68a71a.mockapi.io/pawsnpals/users/${loggedUserId}`,
+      );
+      if (response.ok) {
+        const userData = await response.json();
+        favourites = userData.favourites;
+        return favourites;
+      } else if (!response.ok) {
+        throw new Error(
+          "An error occured when loading the page. Please try again",
+        );
+      }
+    } catch (error) {
+      console.log(error.message);
+    }
+  } else {
+    return [];
   }
 }
 
 window.onload = async function () {
-  dogData = await fetchDogData();
-  createCard(dogData);
+  if (sessionStorage.getItem("dogData") === null) {
+    dogData = await fetchDogData();
+  } else {
+    dogData = sessionStorage.getItem("dogData");
+    dogData = JSON.parse(dogData);
+  }
+  if (sessionStorage.getItem("loggedUserId") === null) {
+    loggedUserId = null;
+  } else {
+    loggedUserId = sessionStorage.getItem("loggedUserId");
+    favourites = await fetchLoggedUserFavourites();
+  }
+  createCard(dogData, favourites);
 };
