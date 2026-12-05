@@ -65,7 +65,7 @@ function createCard(data, dogIndex, favourites) {
     } else {
       dogName = "";
       dogAge = "";
-      dogImage = "img/placeholder.jpeg";
+      dogImage = "../img/placeholder.jpeg";
     }
 
     if (favourites.includes(dogId)) {

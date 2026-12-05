@@ -113,6 +113,9 @@ textarea {
   &:focus {
     outline-color: #658a71;
   }
+  &:valid {
+    border: 3px solid #658a71;
+  }
 }
 
 label {
@@ -172,6 +175,26 @@ label {
   position: relative;
   width: 100%;
   overflow: hidden;
+}
+
+.success {
+  background-color: #658a71;
+  color: #f9f6f0;
+  padding: 7%;
+  font-weight: bold;
+  border-radius: 5px;
+}
+
+.error {
+  background-color: #b91c1c;
+  color: #f9f6f0;
+  padding: 7%;
+  font-weight: bold;
+  border-radius: 5px;
+}
+
+.invalid {
+  border: 3px solid #b91c1c;
 }
 
 #profile-picture {

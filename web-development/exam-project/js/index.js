@@ -5,8 +5,9 @@ let loggedUserId = null;
 let dogData = [];
 let dogName = "";
 let dogAge = null;
-let dogImage = "img/placeholder.jpeg";
+let dogImage = "";
 let selectedDog = 0;
+let favourites = [];
 
 async function fetchDogData() {
   try {
@@ -42,7 +43,7 @@ function createCard(data, favourites) {
     } else {
       dogName = "";
       dogAge = "";
-      dogImage = "img/placeholder.jpeg";
+      dogImage = "../img/placeholder.jpeg";
     }
 
     newCard.innerHTML = `<div class="img-wrapper">

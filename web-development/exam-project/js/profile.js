@@ -2,16 +2,36 @@ const loggedUserId = sessionStorage.getItem("loggedUserId");
 const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
 const main = document.getElementsByTagName("main")[0];
 
-main.innerHTML = `
+if (Object.keys(currentUser).length !== 0) {
+  main.innerHTML = `
       <section id="profile">
         <h1>Welcome back</h1>
         <h2><strong>${currentUser.firstName}</strong></h2>
         <img
           id="profile-picture"
           src="${currentUser.avatar}"
-          alt="No image found"
+          alt="Your profile picture"
         />
         <p><strong>Name:</strong> ${currentUser.firstName}</p>
         <p><strong>Surname:</strong> ${currentUser.lastName}</p>
         <p><strong>Email:</strong> ${currentUser.email}</p>
+        <button class="btn" id="logout">Logout</button>
       </section>`;
+
+  const logoutButton = document.getElementById("logout");
+  logoutButton.addEventListener("click", logout);
+} else {
+  main.innerHTML = `
+      <section id="profile">
+        <h1>Something went wrong</h1>
+        <p class="error">It seems like you are not logged in</p>
+        <img src="../img/no-login.jpeg" alt="A dog with a lock: you are not logged in">
+        <a class="btn" href="login.html">Login here</a>
+      </section>`;
+}
+
+function logout() {
+  sessionStorage.setItem("currentUser", JSON.stringify({}));
+  sessionStorage.setItem("loggedUserId", null);
+  window.location.href = "login.html";
+}

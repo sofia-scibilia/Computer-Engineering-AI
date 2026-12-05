@@ -15,6 +15,8 @@ async function fetchUserData() {
 
     if (response.ok) {
       userData = await response.json();
+      sessionStorage.setItem("userData", JSON.stringify(userData));
+      console.log(userData);
       return userData;
     } else if (!response.ok) {
       throw new Error(
@@ -22,7 +24,9 @@ async function fetchUserData() {
       );
     }
   } catch (error) {
-    console.log(error.message);
+    customMessage.classList.add("error");
+    customMessage.innerText = error.message;
+    setTimeout(resetCustomMessage, 2000);
   }
 }
 

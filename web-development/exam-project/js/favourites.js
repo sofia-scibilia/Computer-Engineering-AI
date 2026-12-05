@@ -31,86 +31,6 @@ async function fetchDogData() {
   }
 }
 
-// function createCard(data, dogIndex, favourites) {
-//   let dogIndexStart = 0;
-//   let dogIndexEnd = dogIndexStart + 8;
-
-//   if (!dogIndex == 0) {
-//     if (dogIndex % 2 === 0) {
-//       dogIndexStart = dogIndex + 1;
-//       dogIndexEnd = dogIndexStart + 7;
-//     } else if (dogIndex > 94) {
-//       dogIndexStart = dogIndex + 1;
-//       dogIndexEnd = 100 - dogIndex;
-//     } else {
-//       dogIndexStart = dogIndex + 1;
-//       dogIndexEnd = dogIndexStart + 8;
-//     }
-//   }
-
-//   for (let i = dogIndexStart; i < dogIndexEnd; i++) {
-//     const newCard = document.createElement("article");
-//     const dogId = i + 1;
-
-//     newCard.classList.add("card");
-
-//     if (!data.length == 0) {
-//       dogAge = data[i].age;
-//       dogName = data[i].name;
-//       dogImage = data[i].url;
-//     } else {
-//       dogName = "";
-//       dogAge = "";
-//       dogImage = "img/placeholder.jpeg";
-//     }
-
-//     if (favourites.includes(dogId)) {
-//       newCard.innerHTML = `<div class="img-wrapper">
-//                 <img src="${dogImage}" alt="${dogName}.jpg" />
-//                 <button class="btn favourite"><i class="bi bi-heart-fill" aria-hidden="true"></i></button>
-//               </div>
-//               <p>Name: ${dogName}</p>
-//               <p>Age: ${dogAge}</p>
-//               <p>ID: ${dogId}</p>
-
-//               <button class="btn adopt">Adopt now</button>`;
-//     } else {
-//       newCard.innerHTML = `<div class="img-wrapper">
-//                 <img src="${dogImage}" alt="${dogName}.jpg" />
-//                 <button class="btn favourite"><i class="bi bi-heart" aria-hidden="true"></i></button>
-//               </div>
-//               <p>Name: ${dogName}</p>
-//               <p>Age: ${dogAge}</p>
-//               <p>ID: ${dogId}</p>
-
-//               <button class="btn adopt">Adopt now</button>`;
-//     }
-
-//     const adoptButton = newCard.children[3];
-//     const addFavourite = newCard.children[0].children[1];
-
-//     adoptButton.addEventListener(
-//       "click",
-//       (event) => (selectedDog = retrieveDogData(event, dogId)),
-//     );
-
-//     addFavourite.addEventListener("click", (event) =>
-//       addFavourites(event, dogId, favourites),
-//     );
-
-//     flexContainer.appendChild(newCard);
-//     dogIndex = i;
-//   }
-
-//   if (dogIndex === 100) {
-//     seeMoreButton.removeEventListener("click", createCardFunction);
-//     alert("There are no more dogs to see!");
-//   }
-//   return dogIndex;
-// }
-
-// add the clicked card to favourites associated with the logged user
-
 function createCard(data, favourites) {
   for (let i = 0; i < favourites.length; i++) {
     const newCard = document.createElement("article");
@@ -126,7 +46,7 @@ function createCard(data, favourites) {
       dogId = null;
       dogName = "";
       dogAge = "";
-      dogImage = "img/placeholder.jpeg";
+      dogImage = "../img/placeholder.jpeg";
     }
 
     newCard.innerHTML = `<div class="img-wrapper">
