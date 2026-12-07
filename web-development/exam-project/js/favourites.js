@@ -51,7 +51,7 @@ function createCard(data, favourites) {
 
     newCard.innerHTML = `<div class="img-wrapper">
                 <img src="${dogImage}" alt="${dogName}.jpg" />
-                <button class="btn favourite"><i class="bi bi-heart-fill" aria-hidden="true"></i></button> 
+                <button class="btn favourite"><i class="bi bi-heart-fill" aria-label="Added to favourites"></i></button> 
               </div>
               <p>Name: ${dogName}</p>
               <p>Age: ${dogAge}</p>

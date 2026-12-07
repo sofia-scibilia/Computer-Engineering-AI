@@ -27,24 +27,24 @@ header {
 footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   background-color: #658a71;
   color: #f9f6f0;
   margin-top: 7%;
   & p {
-    flex-basis: 95%;
-    flex-grow: 2;
     padding: 3%;
     font-size: 0.9rem;
+    margin-bottom: 0;
   }
   & a {
     display: flex;
-    align-items: center;
+    align-items: space;
     justify-content: center;
-    flex-shrink: 5;
+    flex-shrink: 2;
   }
-  & img {
-    width: 65%;
+  & i {
+    font-size: 2rem;
+    color: #f9f6f0;
   }
 }
 
@@ -132,11 +132,30 @@ label {
 }
 
 .logo {
-  width: 90vw;
+  width: 100vw;
 }
 
-.nav-links li {
-  display: inline;
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-links {
+  display: flex;
+  align-content: space-evenly;
+  justify-content: center;
+  gap: 20%;
+  padding: 0;
+  margin: 0;
+  list-style-type: none;
+  & li {
+    display: inline;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 2.5rem;
+  }
 }
 
 .card {
