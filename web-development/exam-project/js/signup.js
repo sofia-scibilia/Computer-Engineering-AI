@@ -23,7 +23,6 @@ async function fetchUserData() {
     if (response.ok) {
       userData = await response.json();
       sessionStorage.setItem("userData", JSON.stringify(userData));
-      console.log(userData);
       return userData;
     } else if (!response.ok) {
       throw new Error(
@@ -65,7 +64,7 @@ async function createUser(newUser) {
 async function verifySignup(event, loggedUserId, userData) {
   event.preventDefault();
 
-  const foundUser = userData.find(
+  let foundUser = userData.find(
     (user) => user.email === inputEmail.value.trim(),
   );
   if (!foundUser) {
@@ -79,13 +78,14 @@ async function verifySignup(event, loggedUserId, userData) {
     };
 
     loggedUserId = userData.length + 1;
-    console.log(loggedUserId);
     await createUser(newUser);
-    userData = await fetchUserData;
+
+    userData = await fetchUserData();
+    foundUser = userData.find((user) => user.email === inputEmail.value.trim());
 
     customMessage.classList.add("success");
     customMessage.innerText =
-      "Success! You are being redirected to the login page...";
+      "Success! You are being redirected to the your profile page...";
 
     signupButton.remove();
     loginRedirectSection.remove();
@@ -95,7 +95,7 @@ async function verifySignup(event, loggedUserId, userData) {
     inputPassword.disabled = true;
     inputConfirmPassword.disabled = true;
 
-    setTimeout(() => loginRedirection(), 2000);
+    setTimeout(() => loginRedirection(loggedUserId, foundUser), 2000);
   } else {
     const confirmed = confirm(
       "There is already an account associated with this email, would you like to login?",
@@ -104,10 +104,13 @@ async function verifySignup(event, loggedUserId, userData) {
       window.location.href = "login.html";
     }
   }
+  return userData;
 }
 
-function loginRedirection() {
-  window.location.href = "login.html";
+function loginRedirection(loggedUserId, foundUser) {
+  sessionStorage.setItem("loggedUserId", loggedUserId);
+  sessionStorage.setItem("currentUser", JSON.stringify(foundUser));
+  window.location.href = "profile.html";
 }
 
 function verifyCustomValidity() {

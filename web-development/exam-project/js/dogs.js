@@ -1,17 +1,16 @@
 const flexContainer = document.getElementById("flex-container-dogs");
 const cards = document.getElementsByClassName("card");
+const customMessage = document.getElementById("custom-message");
 const seeMoreButton = document.getElementById("see-more");
-const createCardFunction = () => (
-  (dogIndex = createCard(dogData, dogIndex, favourites)),
-  console.log(dogIndex)
-);
+const createCardFunction = () =>
+  (dogIndex = createCard(dogData, dogIndex, favourites));
 let loggedUserId = null;
 let favourites = [];
 let dogIndex = 0;
 let dogData = [];
 let dogName = "";
 let dogAge = null;
-let dogImage = "img/placeholder.jpeg";
+let dogImage = "../img/placeholder.jpeg";
 let selectedDog = 0;
 
 // retrieve data from the API and generate cards with them
@@ -31,7 +30,9 @@ async function fetchDogData() {
       );
     }
   } catch (error) {
-    console.log(error.message);
+    customMessage.classList.add("error");
+    customMessage.innerText = error.message;
+    seeMoreButton.remove();
   }
 }
 
@@ -39,16 +40,21 @@ function createCard(data, dogIndex, favourites) {
   let dogIndexStart = 0;
   let dogIndexEnd = dogIndexStart + 8;
 
-  if (!dogIndex == 0) {
+  if (dogIndex !== 0) {
     if (dogIndex % 2 === 0) {
       dogIndexStart = dogIndex + 1;
       dogIndexEnd = dogIndexStart + 7;
+      resetCustomMessage();
     } else if (dogIndex > 94) {
       dogIndexStart = dogIndex + 1;
-      dogIndexEnd = 100 - dogIndex;
+      dogIndexEnd = 100;
+      customMessage.classList.add("error");
+      customMessage.innerText = "Ops! \n \n There are no more dogs to see";
+      seeMoreButton.remove();
     } else {
       dogIndexStart = dogIndex + 1;
       dogIndexEnd = dogIndexStart + 8;
+      resetCustomMessage();
     }
   }
 
@@ -106,10 +112,6 @@ function createCard(data, dogIndex, favourites) {
     dogIndex = i;
   }
 
-  if (dogIndex === 100) {
-    seeMoreButton.removeEventListener("click", createCardFunction);
-    alert("There are no more dogs to see!");
-  }
   return dogIndex;
 }
 
@@ -192,10 +194,17 @@ async function fetchLoggedUserFavourites() {
   }
 }
 
+function resetCustomMessage() {
+  customMessage.innerText = "";
+  customMessage.classList.remove("error");
+  customMessage.classList.remove("success");
+}
+
 // functions to execute ONLOAD
 window.onload = async function () {
   if (sessionStorage.getItem("dogData") === null) {
     dogData = await fetchDogData();
+    return;
   } else {
     dogData = sessionStorage.getItem("dogData");
     dogData = JSON.parse(dogData);
@@ -208,5 +217,4 @@ window.onload = async function () {
   }
   dogIndex = createCard(dogData, dogIndex, favourites);
   seeMoreButton.addEventListener("click", createCardFunction);
-  console.log("Logged user id: " + loggedUserId);
 };

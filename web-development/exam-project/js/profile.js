@@ -2,7 +2,7 @@ const loggedUserId = sessionStorage.getItem("loggedUserId");
 const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
 const main = document.getElementsByTagName("main")[0];
 
-if (Object.keys(currentUser).length !== 0) {
+if (loggedUserId && currentUser && Object.keys(currentUser).length > 0) {
   main.innerHTML = `
       <section id="profile">
         <h1>Welcome back</h1>
@@ -31,7 +31,7 @@ if (Object.keys(currentUser).length !== 0) {
 }
 
 function logout() {
-  sessionStorage.setItem("currentUser", JSON.stringify({}));
-  sessionStorage.setItem("loggedUserId", null);
+  sessionStorage.removeItem("currentUser");
+  sessionStorage.removeItem("loggedUserId");
   window.location.href = "login.html";
 }

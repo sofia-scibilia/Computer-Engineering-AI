@@ -1,6 +1,7 @@
 const inputEmail = document.getElementById("email");
 const inputPassword = document.getElementById("password");
 const loginButton = document.getElementById("submit-login");
+const customMessage = document.getElementById("custom-message");
 const loginButtonFunction = (event) =>
   verifyLogin(event, inputEmail, inputPassword);
 let loggedUserId = null;
@@ -16,7 +17,6 @@ async function fetchUserData() {
     if (response.ok) {
       userData = await response.json();
       sessionStorage.setItem("userData", JSON.stringify(userData));
-      console.log(userData);
       return userData;
     } else if (!response.ok) {
       throw new Error(
@@ -26,7 +26,6 @@ async function fetchUserData() {
   } catch (error) {
     customMessage.classList.add("error");
     customMessage.innerText = error.message;
-    setTimeout(resetCustomMessage, 2000);
   }
 }
 
@@ -38,7 +37,9 @@ function verifyLogin(event, inputEmail, inputPassword) {
       user.email === inputEmail.value && user.password === inputPassword.value,
   );
   if (!foundUser) {
-    console.log("No user found");
+    customMessage.classList.add("error");
+    customMessage.innerText =
+      "No user found. \n \n Try with other credentials or create an account.";
   } else {
     loggedUserId = foundUser.id;
     loginUser(loggedUserId, foundUser);
@@ -48,8 +49,18 @@ function verifyLogin(event, inputEmail, inputPassword) {
 function loginUser(loggedUserId, foundUser) {
   sessionStorage.setItem("loggedUserId", loggedUserId);
   sessionStorage.setItem("currentUser", JSON.stringify(foundUser));
-  loginButton.disabled = true;
-  window.location.href = "profile.html";
+  resetCustomMessage();
+  customMessage.classList.add("success");
+  customMessage.innerText =
+    "Success! You are being redirected to your profile page...";
+  loginButton.remove();
+  setTimeout(() => (window.location.href = "profile.html"), 2000);
+}
+
+function resetCustomMessage() {
+  customMessage.innerText = "";
+  customMessage.classList.remove("error");
+  customMessage.classList.remove("success");
 }
 
 window.onload = async function () {

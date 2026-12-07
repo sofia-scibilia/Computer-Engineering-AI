@@ -1,13 +1,11 @@
-const flexContainer = document.getElementById("flex-container-dogs");
-const cards = document.getElementsByClassName("card");
-const seeMoreButton = document.getElementById("see-more");
+const main = document.getElementsByTagName("main")[0];
 let loggedUserId = null;
 let favourites = [];
 let dogData = [];
 let dogName = "";
 let dogAge = null;
 let dogId = null;
-let dogImage = "img/placeholder.jpeg";
+let dogImage = "../img/placeholder.jpeg";
 let selectedDog = 0;
 
 // retrieve data from the API and generate cards with them
@@ -27,17 +25,19 @@ async function fetchDogData() {
       );
     }
   } catch (error) {
-    console.log(error.message);
+    customMessage.classList.add("error");
+    customMessage.innerText = error.message;
   }
 }
 
 function createCard(data, favourites) {
   for (let i = 0; i < favourites.length; i++) {
     const newCard = document.createElement("article");
+    const flexContainer = document.getElementById("flex-container-dogs");
 
     newCard.classList.add("card");
 
-    if (!data.length == 0) {
+    if (data.length !== 0) {
       dogId = favourites[i];
       dogAge = data[favourites[i] - 1].age;
       dogName = data[favourites[i] - 1].name;
@@ -93,34 +93,42 @@ async function addFavourites(event, favourites) {
   const favouriteCard = target.parentElement.parentElement;
   dogId = parseInt(favouriteCard.children[3].innerText.substring(4));
 
-  if (loggedUserId != null) {
-    target.classList.toggle("bi-heart");
-    favouriteCard.remove();
-    favourites.splice(favourites.indexOf(dogId), 1);
-    favourites.sort(function (a, b) {
-      return a - b;
-    });
+  target.classList.toggle("bi-heart");
+  favouriteCard.remove();
+  favourites.splice(favourites.indexOf(dogId), 1);
+  favourites.sort(function (a, b) {
+    return a - b;
+  });
 
-    try {
-      const response = await fetch(
-        `https://6af5ce66f6270fa08d68a71a.mockapi.io/pawsnpals/users/${loggedUserId}`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ favourites: favourites }),
+  try {
+    const response = await fetch(
+      `https://6af5ce66f6270fa08d68a71a.mockapi.io/pawsnpals/users/${loggedUserId}`,
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
         },
+        body: JSON.stringify({ favourites: favourites }),
+      },
+    );
+    if (!response.ok) {
+      throw new Error(
+        "An error occured when loading the page, please try again.",
       );
-      const updatedUserData = await response.json();
-    } catch (error) {
-      console.log(error.message);
     }
-  } else {
-    const confirmed = confirm("Login to add dogs to favourites!");
-    if (confirmed) {
-      window.location.href = "login.html";
-    }
+  } catch (error) {
+    const customMessage = document.createElement("p");
+    customMessage.classList.add("error");
+    customMessage.innerText = error.message;
+    main.appendChild(customMessage);
+  }
+
+  if (favourites.length < 1) {
+    main.innerHTML = ` <h1>Ops!</h1>
+    <section>
+        <p id="custom-message" class="error">It seems you don't have any favourite dogs yet.</p>
+        <a class="btn" href="dogs.html">Browse all dogs</a>
+      </section>`;
   }
 }
 
@@ -157,13 +165,29 @@ window.onload = async function () {
   }
   if (sessionStorage.getItem("loggedUserId") === null) {
     loggedUserId = null;
-    const confirmed = confirm("Login to add dogs to favourites!");
-    if (confirmed) {
-      window.location.href = "login.html";
-    }
+    main.innerHTML = `<section id="profile">
+        <h1>Something went wrong</h1>
+        <p class="error">It seems like you are not logged in</p>
+        <img src="../img/no-login.jpeg" alt="A dog with a lock: you are not logged in">
+        <a class="btn" href="login.html">Login here</a>
+      </section>`;
   } else {
     loggedUserId = sessionStorage.getItem("loggedUserId");
     favourites = await fetchLoggedUserFavourites();
+    if (favourites.length > 0) {
+      main.innerHTML = ` <h1>Browse your favourite dogs</h1>
+    <section class="library">
+        <div class="flex-container" id="flex-container-dogs"></div>
+        <hr />
+      </section>`;
+      createCard(dogData, favourites);
+    } else {
+      loggedUserId = sessionStorage.getItem("loggedUserId");
+      main.innerHTML = ` <h1>Ops!</h1>
+    <section>
+        <p id="custom-message" class="error">It seems you don't have any favourite dogs yet.</p>
+        <a class="btn" href="dogs.html">Browse all dogs</a>
+      </section>`;
+    }
   }
-  createCard(dogData, favourites);
 };

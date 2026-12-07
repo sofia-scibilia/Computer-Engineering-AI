@@ -1,6 +1,7 @@
 const flexContainer = document.getElementById("flex-container-dogs");
 const cards = document.getElementsByClassName("card");
 const seeMoreButton = document.getElementById("see-more");
+const customMessage = document.getElementById("custom-message");
 let loggedUserId = null;
 let dogData = [];
 let dogName = "";
@@ -25,7 +26,9 @@ async function fetchDogData() {
       );
     }
   } catch (error) {
-    console.log(error.message);
+    customMessage.classList.add("error");
+    customMessage.innerText = error.message;
+    seeMoreButton.remove();
   }
 }
 
@@ -153,6 +156,7 @@ async function fetchLoggedUserFavourites() {
 window.onload = async function () {
   if (sessionStorage.getItem("dogData") === null) {
     dogData = await fetchDogData();
+    return;
   } else {
     dogData = sessionStorage.getItem("dogData");
     dogData = JSON.parse(dogData);

@@ -1,5 +1,6 @@
 const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
 const adoptButton = document.getElementById("submit-adoption-form");
+const customMessage = document.getElementById("custom-message");
 const submitFormFunc = () => submitAdoptionForm(e);
 let favourites = [];
 let dogData = [];
@@ -25,7 +26,8 @@ async function fetchDogData() {
       );
     }
   } catch (error) {
-    console.log(error.message);
+    customMessage.classList.add("error");
+    customMessage.innerText = error.message;
   }
 }
 
@@ -58,6 +60,7 @@ function getLoggedUserData() {
 }
 
 function submitAdoptionForm(e) {
+  resetCustomMessage();
   e.preventDefault();
 
   const name = document.getElementById("name").value;
@@ -70,19 +73,22 @@ function submitAdoptionForm(e) {
     chosenDog: chosenDog,
   };
 
-  alert("Form data submitted:" + JSON.stringify(formData));
+  console.log("Form data submitted:" + JSON.stringify(formData));
+
+  customMessage.classList.add("success");
+  customMessage.innerText = `Success! \n \n You submitted the following data: \n \n Name: ${name} \n Email: ${email} \n Selected dog: ${chosenDog}`;
 }
 
-function formVerification() {
-  const name = document.getElementById("name").value;
-  const email = document.getElementById("email").value;
-  const phone = document.getElementById("phone").value;
-  const chosenDog = document.getElementById("chosen-dog").value;
+function resetCustomMessage() {
+  customMessage.innerText = "";
+  customMessage.classList.remove("error");
+  customMessage.classList.remove("success");
 }
 
 window.onload = async function () {
   if (sessionStorage.getItem("dogData") === null) {
     dogData = await fetchDogData();
+    return;
   } else {
     dogData = sessionStorage.getItem("dogData");
     dogData = JSON.parse(dogData);
