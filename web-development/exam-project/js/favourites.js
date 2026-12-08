@@ -10,6 +10,7 @@ let selectedDog = 0;
 
 // retrieve data from the API and generate cards with them
 async function fetchDogData() {
+  const customMessage = document.getElementById("custom-message");
   try {
     const response = await fetch(
       "https://6af5ce66f6270fa08d68a71a.mockapi.io/pawsnpals/dogs",
@@ -25,6 +26,7 @@ async function fetchDogData() {
       );
     }
   } catch (error) {
+    customMessage.style.display = "block";
     customMessage.classList.add("error");
     customMessage.innerText = error.message;
   }
@@ -51,7 +53,7 @@ function createCard(data, favourites) {
 
     newCard.innerHTML = `<div class="img-wrapper">
                 <img src="${dogImage}" alt="${dogName}.jpg" />
-                <button class="btn favourite"><i class="bi bi-heart-fill" aria-label="Added to favourites"></i></button> 
+                <button class="btn favourite"><i class="bi bi-heart-fill" aria-label="Remove from favourites"></i></button> 
               </div>
               <p>Name: ${dogName}</p>
               <p>Age: ${dogAge}</p>
@@ -90,10 +92,13 @@ function retrieveDogData(event) {
 async function addFavourites(event, favourites) {
   event.preventDefault();
   const target = event.currentTarget;
+  const heart = target.children[0];
   const favouriteCard = target.parentElement.parentElement;
   dogId = parseInt(favouriteCard.children[3].innerText.substring(4));
 
-  target.classList.toggle("bi-heart");
+  heart.classList.remove("bi-heart-fill");
+  heart.classList.add("bi-heart");
+  target.setAttribute("aria-label", "Add to favourites");
   favouriteCard.remove();
   favourites.splice(favourites.indexOf(dogId), 1);
   favourites.sort(function (a, b) {
@@ -118,6 +123,7 @@ async function addFavourites(event, favourites) {
     }
   } catch (error) {
     const customMessage = document.createElement("p");
+    customMessage.style.display = "block";
     customMessage.classList.add("error");
     customMessage.innerText = error.message;
     main.appendChild(customMessage);
@@ -129,6 +135,8 @@ async function addFavourites(event, favourites) {
         <p id="custom-message" class="error">It seems you don't have any favourite dogs yet.</p>
         <a class="btn" href="dogs.html">Browse all dogs</a>
       </section>`;
+    const customMessage = document.getElementById("custom-message");
+    customMessage.style.display = "block";
   }
 }
 
@@ -148,7 +156,10 @@ async function fetchLoggedUserFavourites() {
         );
       }
     } catch (error) {
-      console.log(error.message);
+      const customMessage = document.getElementById("cusrìtom-message");
+      customMessage.style.display = "block";
+      customMessage.classList.add("error");
+      customMessage.innerText = error.message;
     }
   } else {
     return [];
@@ -165,12 +176,14 @@ window.onload = async function () {
   }
   if (sessionStorage.getItem("loggedUserId") === null) {
     loggedUserId = null;
-    main.innerHTML = `<section id="profile">
+    main.innerHTML = `<section id="profile-error">
         <h1>Something went wrong</h1>
-        <p class="error">It seems like you are not logged in</p>
+        <p id="custom-message" class="error">It seems like you are not logged in</p>
         <img src="../img/no-login.jpeg" alt="A dog with a lock: you are not logged in">
         <a class="btn" href="login.html">Login here</a>
       </section>`;
+    const customMessage = document.getElementById("custom-message");
+    customMessage.style.display = "block";
   } else {
     loggedUserId = sessionStorage.getItem("loggedUserId");
     favourites = await fetchLoggedUserFavourites();
@@ -184,10 +197,12 @@ window.onload = async function () {
     } else {
       loggedUserId = sessionStorage.getItem("loggedUserId");
       main.innerHTML = ` <h1>Ops!</h1>
-    <section>
+    <section id="favourites-empty">
         <p id="custom-message" class="error">It seems you don't have any favourite dogs yet.</p>
         <a class="btn" href="dogs.html">Browse all dogs</a>
       </section>`;
+      const customMessage = document.getElementById("custom-message");
+      customMessage.style.display = "block";
     }
   }
 };

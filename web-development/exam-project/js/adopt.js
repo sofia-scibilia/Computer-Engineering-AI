@@ -26,6 +26,7 @@ async function fetchDogData() {
       );
     }
   } catch (error) {
+    customMessage.style.display = "block";
     customMessage.classList.add("error");
     customMessage.innerText = error.message;
   }
@@ -75,11 +76,13 @@ function submitAdoptionForm(e) {
 
   console.log("Form data submitted:" + JSON.stringify(formData));
 
+  customMessage.style.display = "block";
   customMessage.classList.add("success");
   customMessage.innerText = `Success! \n \n You submitted the following data: \n \n Name: ${name} \n Email: ${email} \n Selected dog: ${chosenDog}`;
 }
 
 function resetCustomMessage() {
+  customMessage.style.display = "none";
   customMessage.innerText = "";
   customMessage.classList.remove("error");
   customMessage.classList.remove("success");

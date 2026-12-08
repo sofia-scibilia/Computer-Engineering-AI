@@ -24,6 +24,7 @@ async function fetchUserData() {
       );
     }
   } catch (error) {
+    customMessage.style.display = "block";
     customMessage.classList.add("error");
     customMessage.innerText = error.message;
   }
@@ -37,9 +38,10 @@ function verifyLogin(event, inputEmail, inputPassword) {
       user.email === inputEmail.value && user.password === inputPassword.value,
   );
   if (!foundUser) {
+    customMessage.style.display = "block";
     customMessage.classList.add("error");
     customMessage.innerText =
-      "No user found. \n \n Try with other credentials or create an account.";
+      "No user found.\n\nTry with other credentials or create an account.";
   } else {
     loggedUserId = foundUser.id;
     loginUser(loggedUserId, foundUser);
@@ -50,6 +52,7 @@ function loginUser(loggedUserId, foundUser) {
   sessionStorage.setItem("loggedUserId", loggedUserId);
   sessionStorage.setItem("currentUser", JSON.stringify(foundUser));
   resetCustomMessage();
+  customMessage.style.display = "block";
   customMessage.classList.add("success");
   customMessage.innerText =
     "Success! You are being redirected to your profile page...";
@@ -58,6 +61,7 @@ function loginUser(loggedUserId, foundUser) {
 }
 
 function resetCustomMessage() {
+  customMessage.style.display = "none";
   customMessage.innerText = "";
   customMessage.classList.remove("error");
   customMessage.classList.remove("success");

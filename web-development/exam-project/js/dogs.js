@@ -30,6 +30,7 @@ async function fetchDogData() {
       );
     }
   } catch (error) {
+    customMessage.style.display = "block";
     customMessage.classList.add("error");
     customMessage.innerText = error.message;
     seeMoreButton.remove();
@@ -48,6 +49,7 @@ function createCard(data, dogIndex, favourites) {
     } else if (dogIndex > 94) {
       dogIndexStart = dogIndex + 1;
       dogIndexEnd = 100;
+      customMessage.style.display = "block";
       customMessage.classList.add("error");
       customMessage.innerText = "Ops! \n \n There are no more dogs to see";
       seeMoreButton.remove();
@@ -76,8 +78,8 @@ function createCard(data, dogIndex, favourites) {
 
     if (favourites.includes(dogId)) {
       newCard.innerHTML = `<div class="img-wrapper">
-                <img src="${dogImage}" alt="${dogName}.jpg" />
-                <button class="btn favourite"><i class="bi bi-heart-fill" aria-label="Added to favourites"></i></button> 
+                <img src="${dogImage}" alt="${dogName}, adoptable dog looking for a home" />
+                <button class="btn favourite"><i class="bi bi-heart-fill" aria-label="Remove from favourites"></i></button> 
               </div>
               <p>Name: ${dogName}</p>
               <p>Age: ${dogAge}</p>
@@ -86,8 +88,8 @@ function createCard(data, dogIndex, favourites) {
               <button class="btn adopt">Adopt now</button>`;
     } else {
       newCard.innerHTML = `<div class="img-wrapper">
-                <img src="${dogImage}" alt="${dogName}.jpg" />
-                <button class="btn favourite"><i class="bi bi-heart" aria-label="Add to favourites"></i></button> 
+                <img src="${dogImage}" alt="${dogName}, adoptable dog looking for a home" />
+                <button class="btn favourite" aria-label="Add to favourites"><i class="bi bi-heart"></i></button> 
               </div>
               <p>Name: ${dogName}</p>
               <p>Age: ${dogAge}</p>
@@ -130,18 +132,23 @@ function retrieveDogData(event) {
 async function addFavourites(event, favourites) {
   event.preventDefault();
   const target = event.currentTarget;
+  const heart = target.children[0];
   const favouriteCard = target.parentElement.parentElement;
   dogId = parseInt(favouriteCard.children[3].innerText.substring(4));
 
   if (loggedUserId != null) {
     if (favourites.includes(dogId)) {
-      target.classList.toggle("bi-heart");
+      heart.classList.add("bi-heart");
+      heart.classList.remove("bi-heart-fill");
+      target.setAttribute("aria-label", "Remove from favourites");
       favourites.splice(favourites.indexOf(dogId), 1);
       favourites.sort(function (a, b) {
         return a - b;
       });
     } else {
-      target.classList.toggle("bi-heart-fill");
+      heart.classList.toggle("bi-heart-fill");
+      heart.classList.remove("bi-heart");
+      target.setAttribute("aria-label", "Add to favourites");
       favourites.push(dogId);
       favourites.sort(function (a, b) {
         return a - b;
@@ -159,9 +166,15 @@ async function addFavourites(event, favourites) {
           body: JSON.stringify({ favourites: favourites }),
         },
       );
-      const updatedUserData = await response.json();
+      if (!response.ok) {
+        throw new Error(
+          "There was an error updating your favourite dogs.\nPlease try again",
+        );
+      }
     } catch (error) {
-      console.log(error.message);
+      customMessage.style.display = "block";
+      customMessage.classList.add("error");
+      customMessage.innerText = error.message;
     }
   } else {
     const confirmed = confirm("Login to add dogs to favourites!");
@@ -187,7 +200,9 @@ async function fetchLoggedUserFavourites() {
         );
       }
     } catch (error) {
-      console.log(error.message);
+      customMessage.style.display = "block";
+      customMessage.classList.add("error");
+      customMessage.innerText = error.message;
     }
   } else {
     return [];
@@ -195,6 +210,7 @@ async function fetchLoggedUserFavourites() {
 }
 
 function resetCustomMessage() {
+  customMessage.style.display = "none";
   customMessage.innerText = "";
   customMessage.classList.remove("error");
   customMessage.classList.remove("success");

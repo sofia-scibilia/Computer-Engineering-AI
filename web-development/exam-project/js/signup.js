@@ -85,7 +85,7 @@ async function verifySignup(event, loggedUserId, userData) {
 
     customMessage.classList.add("success");
     customMessage.innerText =
-      "Success! You are being redirected to the your profile page...";
+      "Success! You are being redirected to your profile page...";
 
     signupButton.remove();
     loginRedirectSection.remove();
@@ -179,6 +179,7 @@ function verifyCustomValidity() {
   }
 
   if (errors.length > 0) {
+    customMessage.style.display = "block";
     customMessage.classList.add("error");
     customMessage.innerText = errors.join("\n \n");
   } else {
@@ -190,10 +191,12 @@ function resetCustomMessage() {
   customMessage.innerText = "";
   customMessage.classList.remove("error");
   customMessage.classList.remove("success");
+  customMessage.style.display = "none";
 }
 
 window.onload = async function () {
   userData = await fetchUserData();
   signupForm.addEventListener("submit", signupButtonFunction);
   signupForm.addEventListener("input", verifyCustomValidity);
+  resetCustomMessage();
 };

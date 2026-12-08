@@ -22,12 +22,14 @@ if (loggedUserId && currentUser && Object.keys(currentUser).length > 0) {
   logoutButton.addEventListener("click", logout);
 } else {
   main.innerHTML = `
-      <section id="profile">
+      <section id="profile-error">
         <h1>Something went wrong</h1>
-        <p class="error">It seems like you are not logged in</p>
+        <p id="custom-message" class="error">It seems like you are not logged in</p>
         <img src="../img/no-login.jpeg" alt="A dog with a lock: you are not logged in">
         <a class="btn" href="login.html">Login here</a>
       </section>`;
+  const customMessage = document.getElementById("custom-message");
+  customMessage.style.display = "block";
 }
 
 function logout() {

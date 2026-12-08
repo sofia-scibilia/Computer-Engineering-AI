@@ -11,7 +11,7 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
 
-    <title>Paws&Pals | Home</title>
+    <title>Paws&Pals | Home &amp; Find Your New Best Friend</title>
   </head>
   <body>
     <header>
@@ -25,22 +25,26 @@
           <li>
             <a href="index.html" class="active"
               ><i class="bi bi-house-fill" aria-label="Home"></i
-            ></a>
+              ><span class="nav-label">Home</span></a
+            >
           </li>
           <li>
             <a href="dogs.html"
               ><i class="bi bi-images" aria-label="Browse dogs"></i
-            ></a>
+              ><span class="nav-label">Browse Dogs</span></a
+            >
           </li>
           <li>
             <a href="favourites.html"
               ><i class="bi bi-heart-fill" aria-label="Favourites"></i
-            ></a>
+              ><span class="nav-label">Favourites</span></a
+            >
           </li>
           <li>
             <a href="profile.html"
               ><i class="bi bi-person-fill" aria-label="Profile"></i
-            ></a>
+              ><span class="nav-label">My Profile</span></a
+            >
           </li>
         </ul>
       </nav>
@@ -50,17 +54,19 @@
       <section class="hero">
         <h1 id="top">Find your new best friend</h1>
         <img src="../img/hero.jpeg" alt="A girl hugging a newly adopted dog." />
-        <h2>Welcome to Paws&Pals</h2>
-        <p>
-          The ultimate community hub dedicated to
-          <strong>connecting loving families</strong> with
-          <strong>adorable dogs</strong> looking for a
-          <strong>forever home</strong>.
-        </p>
-        <p>
-          Explore breeds, share stories, and join our community of passionate
-          dog lovers today.
-        </p>
+        <div id="hero-text">
+          <h2>Welcome to Paws&Pals</h2>
+          <p>
+            The ultimate community hub dedicated to
+            <strong>connecting loving families</strong> with
+            <strong>adorable dogs</strong> looking for a
+            <strong>forever home</strong>.
+          </p>
+          <p>
+            Explore breeds, share stories, and join our community of passionate
+            dog lovers today.
+          </p>
+        </div>
       </section>
 
       <section class="cta">
@@ -92,7 +98,9 @@
 
     <footer>
       <p>Paws&Pals &copy; 2026 - Built with care for dogs lovers 🐶</p>
-      <a href="#top"><i class="bi bi-arrow-up" aria-label="Top of the page"></i></a>
+      <a id="top-page" href="#top"
+        ><i class="bi bi-arrow-up" aria-label="Top of the page"></i
+      ></a>
     </footer>
     <script src="../js/index.js"></script>
   </body>
