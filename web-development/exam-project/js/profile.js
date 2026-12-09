@@ -1,7 +1,9 @@
+// USER SESSION AND PAGE ELEMENTS
 const loggedUserId = sessionStorage.getItem("loggedUserId");
 const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
 const main = document.getElementsByTagName("main")[0];
 
+// DISPLAY PROFILE OR LOGIN MESSAGE
 if (loggedUserId && currentUser && Object.keys(currentUser).length > 0) {
   main.innerHTML = `
       <section id="profile">
@@ -32,6 +34,7 @@ if (loggedUserId && currentUser && Object.keys(currentUser).length > 0) {
   customMessage.style.display = "block";
 }
 
+// LOGOUT
 function logout() {
   sessionStorage.removeItem("currentUser");
   sessionStorage.removeItem("loggedUserId");

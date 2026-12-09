@@ -1,9 +1,8 @@
+// DOM ELEMENTS
 const flexContainer = document.getElementById("flex-container-dogs");
-const cards = document.getElementsByClassName("card");
 const customMessage = document.getElementById("custom-message");
 const seeMoreButton = document.getElementById("see-more");
-const createCardFunction = () =>
-  (dogIndex = createCard(dogData, dogIndex, favourites));
+
 let loggedUserId = null;
 let favourites = [];
 let dogIndex = 0;
@@ -11,9 +10,14 @@ let dogData = [];
 let dogName = "";
 let dogAge = null;
 let dogImage = "../img/placeholder.jpeg";
-let selectedDog = 0;
 
-// retrieve data from the API and generate cards with them
+// Keep the current index so the next batch starts after the last rendered dog.
+const createCardFunction = () =>
+  (dogIndex = createCard(dogData, dogIndex, favourites));
+
+// DATA
+// Retrieve dog data from the API.
+// Cards are generated after the data and the user's favourites are loaded.
 async function fetchDogData() {
   try {
     const response = await fetch(
@@ -37,6 +41,7 @@ async function fetchDogData() {
   }
 }
 
+// CARD GENERATION
 function createCard(data, dogIndex, favourites) {
   let dogIndexStart = 0;
   let dogIndexEnd = dogIndexStart + 8;
@@ -101,10 +106,7 @@ function createCard(data, dogIndex, favourites) {
     const adoptButton = newCard.children[4];
     const addFavourite = newCard.children[0].children[1];
 
-    adoptButton.addEventListener(
-      "click",
-      (event) => (selectedDog = retrieveDogData(event, dogId)),
-    );
+    adoptButton.addEventListener("click", (event) => retrieveDogData(event));
 
     addFavourite.addEventListener("click", (event) =>
       addFavourites(event, favourites),
@@ -117,7 +119,8 @@ function createCard(data, dogIndex, favourites) {
   return dogIndex;
 }
 
-// retrieve dog data when clicking on "Adopt now"
+// CARD ACTIONS
+// Retrieve the selected dog's ID before opening the adoption form.
 function retrieveDogData(event) {
   event.preventDefault();
   const target = event.currentTarget;
@@ -140,7 +143,7 @@ async function addFavourites(event, favourites) {
     if (favourites.includes(dogId)) {
       heart.classList.add("bi-heart");
       heart.classList.remove("bi-heart-fill");
-      target.setAttribute("aria-label", "Remove from favourites");
+      target.setAttribute("aria-label", "Add to favourites");
       favourites.splice(favourites.indexOf(dogId), 1);
       favourites.sort(function (a, b) {
         return a - b;
@@ -148,7 +151,7 @@ async function addFavourites(event, favourites) {
     } else {
       heart.classList.toggle("bi-heart-fill");
       heart.classList.remove("bi-heart");
-      target.setAttribute("aria-label", "Add to favourites");
+      target.setAttribute("aria-label", "Remove from favourites");
       favourites.push(dogId);
       favourites.sort(function (a, b) {
         return a - b;
@@ -184,6 +187,7 @@ async function addFavourites(event, favourites) {
   }
 }
 
+// USER FAVOURITES
 async function fetchLoggedUserFavourites() {
   if (loggedUserId != null) {
     try {
@@ -209,6 +213,7 @@ async function fetchLoggedUserFavourites() {
   }
 }
 
+// MESSAGE RESET
 function resetCustomMessage() {
   customMessage.style.display = "none";
   customMessage.innerText = "";
@@ -216,11 +221,10 @@ function resetCustomMessage() {
   customMessage.classList.remove("success");
 }
 
-// functions to execute ONLOAD
+// PAGE INITIALISATION
 window.onload = async function () {
   if (sessionStorage.getItem("dogData") === null) {
     dogData = await fetchDogData();
-    return;
   } else {
     dogData = sessionStorage.getItem("dogData");
     dogData = JSON.parse(dogData);

@@ -1,5 +1,5 @@
+// DOM ELEMENTS AND PAGE STATE
 const flexContainer = document.getElementById("flex-container-dogs");
-const cards = document.getElementsByClassName("card");
 const seeMoreButton = document.getElementById("see-more");
 const customMessage = document.getElementById("custom-message");
 let loggedUserId = null;
@@ -7,9 +7,9 @@ let dogData = [];
 let dogName = "";
 let dogAge = null;
 let dogImage = "";
-let selectedDog = 0;
 let favourites = [];
 
+// DATA
 async function fetchDogData() {
   try {
     const response = await fetch(
@@ -33,6 +33,7 @@ async function fetchDogData() {
   }
 }
 
+// CARD GENERATION
 function createCard(data, favourites) {
   for (let i = 0; i < 8; i++) {
     const newCard = document.createElement("article");
@@ -75,10 +76,7 @@ function createCard(data, favourites) {
     const adoptButton = newCard.children[4];
     const addFavourite = newCard.children[0].children[1];
 
-    adoptButton.addEventListener(
-      "click",
-      (event) => (selectedDog = retrieveDogData(event, dogId)),
-    );
+    adoptButton.addEventListener("click", (event) => retrieveDogData(event));
 
     addFavourite.addEventListener("click", (event) =>
       addFavourites(event, favourites),
@@ -88,7 +86,8 @@ function createCard(data, favourites) {
   }
 }
 
-// retrieve dog data when clicking on "Adopt now"
+// CARD ACTIONS
+// Retrieve the selected dog's ID before opening the adoption form.
 function retrieveDogData(event) {
   event.preventDefault();
   const target = event.currentTarget;
@@ -111,7 +110,7 @@ async function addFavourites(event, favourites) {
     if (favourites.includes(dogId)) {
       heart.classList.add("bi-heart");
       heart.classList.remove("bi-heart-fill");
-      target.setAttribute("aria-label", "Remove from favourites");
+      target.setAttribute("aria-label", "Add to favourites");
       favourites.splice(favourites.indexOf(dogId), 1);
       favourites.sort(function (a, b) {
         return a - b;
@@ -119,7 +118,7 @@ async function addFavourites(event, favourites) {
     } else {
       heart.classList.toggle("bi-heart-fill");
       heart.classList.remove("bi-heart");
-      target.setAttribute("aria-label", "Add to favourites");
+      target.setAttribute("aria-label", "Remove from favourites");
       favourites.push(dogId);
       favourites.sort(function (a, b) {
         return a - b;
@@ -155,6 +154,7 @@ async function addFavourites(event, favourites) {
   }
 }
 
+// USER FAVOURITES
 async function fetchLoggedUserFavourites() {
   if (loggedUserId != null) {
     try {
@@ -180,10 +180,10 @@ async function fetchLoggedUserFavourites() {
   }
 }
 
+// PAGE INITIALISATION
 window.onload = async function () {
   if (sessionStorage.getItem("dogData") === null) {
     dogData = await fetchDogData();
-    return;
   } else {
     dogData = sessionStorage.getItem("dogData");
     dogData = JSON.parse(dogData);

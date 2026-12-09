@@ -1,3 +1,4 @@
+// DOM ELEMENTS AND PAGE STATE
 let newUser = {};
 let loggedUserId = null;
 const signupForm = document.getElementById("signup-form");
@@ -9,11 +10,14 @@ const inputPassword = document.getElementById("password");
 const inputConfirmPassword = document.getElementById("confirm-password");
 const loginRedirectSection = document.getElementById("login-redirect");
 const customMessage = document.getElementById("custom-message");
-const signupButtonFunction = (event) =>
-  verifySignup(event, loggedUserId, userData);
-let currentUser = {};
+
 let userData = [];
 
+// Pass the current account data to the signup submission handler.
+const signupButtonFunction = (event) =>
+  verifySignup(event, loggedUserId, userData);
+
+// USER DATA
 async function fetchUserData() {
   try {
     const response = await fetch(
@@ -36,6 +40,7 @@ async function fetchUserData() {
   }
 }
 
+// CREATE ACCOUNT
 async function createUser(newUser) {
   try {
     const response = await fetch(
@@ -61,6 +66,7 @@ async function createUser(newUser) {
   }
 }
 
+// SIGNUP SUBMISSION
 async function verifySignup(event, loggedUserId, userData) {
   event.preventDefault();
 
@@ -80,6 +86,7 @@ async function verifySignup(event, loggedUserId, userData) {
     loggedUserId = userData.length + 1;
     await createUser(newUser);
 
+    // Fetch again so the newly created account has its API-generated ID and data.
     userData = await fetchUserData();
     foundUser = userData.find((user) => user.email === inputEmail.value.trim());
 
@@ -107,12 +114,14 @@ async function verifySignup(event, loggedUserId, userData) {
   return userData;
 }
 
+// LOGIN REDIRECTION
 function loginRedirection(loggedUserId, foundUser) {
   sessionStorage.setItem("loggedUserId", loggedUserId);
   sessionStorage.setItem("currentUser", JSON.stringify(foundUser));
   window.location.href = "profile.html";
 }
 
+// FORM VALIDATION
 function verifyCustomValidity() {
   inputName.setCustomValidity("");
   inputSurname.setCustomValidity("");
@@ -187,6 +196,7 @@ function verifyCustomValidity() {
   }
 }
 
+// MESSAGE RESET
 function resetCustomMessage() {
   customMessage.innerText = "";
   customMessage.classList.remove("error");
@@ -194,6 +204,7 @@ function resetCustomMessage() {
   customMessage.style.display = "none";
 }
 
+// PAGE INITIALISATION
 window.onload = async function () {
   userData = await fetchUserData();
   signupForm.addEventListener("submit", signupButtonFunction);

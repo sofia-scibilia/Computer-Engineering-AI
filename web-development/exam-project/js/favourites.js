@@ -1,3 +1,4 @@
+// DOM ELEMENTS AND PAGE STATE
 const main = document.getElementsByTagName("main")[0];
 let loggedUserId = null;
 let favourites = [];
@@ -6,9 +7,9 @@ let dogName = "";
 let dogAge = null;
 let dogId = null;
 let dogImage = "../img/placeholder.jpeg";
-let selectedDog = 0;
 
-// retrieve data from the API and generate cards with them
+// DATA
+// Retrieve dog data from the API before rendering the favourites list.
 async function fetchDogData() {
   const customMessage = document.getElementById("custom-message");
   try {
@@ -32,6 +33,7 @@ async function fetchDogData() {
   }
 }
 
+// CARD GENERATION
 function createCard(data, favourites) {
   for (let i = 0; i < favourites.length; i++) {
     const newCard = document.createElement("article");
@@ -64,10 +66,7 @@ function createCard(data, favourites) {
     const adoptButton = newCard.children[4];
     const addFavourite = newCard.children[0].children[1];
 
-    adoptButton.addEventListener(
-      "click",
-      (event) => (selectedDog = retrieveDogData(event)),
-    );
+    adoptButton.addEventListener("click", (event) => retrieveDogData(event));
 
     addFavourite.addEventListener("click", (event) =>
       addFavourites(event, favourites),
@@ -77,7 +76,8 @@ function createCard(data, favourites) {
   }
 }
 
-// retrieve dog data when clicking on "Adopt now"
+// CARD ACTIONS
+// Retrieve the selected dog's ID before opening the adoption form.
 function retrieveDogData(event) {
   event.preventDefault();
   const target = event.currentTarget;
@@ -85,7 +85,6 @@ function retrieveDogData(event) {
   dogId = parseInt(favouriteCard.children[3].innerText.substring(4));
 
   sessionStorage.setItem("selectedDog", dogId);
-  console.log(dogId);
   window.location.href = "adopt.html";
 }
 
@@ -140,6 +139,7 @@ async function addFavourites(event, favourites) {
   }
 }
 
+// USER FAVOURITES
 async function fetchLoggedUserFavourites() {
   if (loggedUserId != null) {
     try {
@@ -156,7 +156,7 @@ async function fetchLoggedUserFavourites() {
         );
       }
     } catch (error) {
-      const customMessage = document.getElementById("cusrìtom-message");
+      const customMessage = document.getElementById("custom-message");
       customMessage.style.display = "block";
       customMessage.classList.add("error");
       customMessage.innerText = error.message;
@@ -166,7 +166,7 @@ async function fetchLoggedUserFavourites() {
   }
 }
 
-// functions to execute ONLOAD
+// PAGE INITIALISATION
 window.onload = async function () {
   if (sessionStorage.getItem("dogData") === null) {
     dogData = await fetchDogData();
