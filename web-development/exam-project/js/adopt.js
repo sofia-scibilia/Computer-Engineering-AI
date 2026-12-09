@@ -171,6 +171,6 @@ window.onload = async function () {
   }
   getDogsOptions(dogData, selectedDog);
   getLoggedUserData();
-  adoptButton.addEventListener("click", submitAdoptionForm);
+  adoptionForm.addEventListener("submit", submitAdoptionForm);
   adoptionForm.addEventListener("input", verifyForm);
 };

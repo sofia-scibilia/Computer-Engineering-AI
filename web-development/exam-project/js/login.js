@@ -128,6 +128,6 @@ function resetCustomMessage() {
 // PAGE INITIALISATION
 window.onload = async function () {
   userData = await fetchUserData();
-  loginButton.addEventListener("submit", loginButtonFunction);
+  loginForm.addEventListener("submit", loginButtonFunction);
   loginForm.addEventListener("input", verifyLogin);
 };

@@ -187,7 +187,7 @@ label {
     transform 0.3s ease,
     box-shadow 0.3s ease;
   &:hover {
-    transform: translateY((-8px));
+    transform: translateY(-8px);
     box-shadow: 0 8px 20px #0002;
   }
   & img {
@@ -215,7 +215,7 @@ label {
   padding: 2%;
   cursor: pointer;
   transition:
-    transform 0.2 ease,
+    transform 0.2s ease,
     background-color 0.2s ease;
   &:hover {
     transform: translateY(-3px);
@@ -581,7 +581,7 @@ label {
     button {
       grid-column: 1 / -1;
     }
-    & .hero-text {
+    & #hero-text {
       grid-column: 2 / 3;
       display: flex;
       flex-direction: column;

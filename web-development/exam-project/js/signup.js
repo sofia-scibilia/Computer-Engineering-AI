@@ -90,6 +90,7 @@ async function verifySignup(event, loggedUserId, userData) {
     userData = await fetchUserData();
     foundUser = userData.find((user) => user.email === inputEmail.value.trim());
 
+    customMessage.style.display = "block";
     customMessage.classList.add("success");
     customMessage.innerText =
       "Success! You are being redirected to your profile page...";
@@ -143,7 +144,7 @@ function verifyCustomValidity() {
   }
 
   // checks if surname is empty only if email has been inserted and displays a custom message to inform the user
-  if (!inputSurname.checkValidity() && inputEmail.checkValidity()) {
+  if (!inputSurname.checkValidity() && inputEmail.value !== "") {
     inputSurname.setCustomValidity("Surname is required.");
     inputSurname.classList.add("invalid");
     errors.push(inputSurname.validationMessage);
