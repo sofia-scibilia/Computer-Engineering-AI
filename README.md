@@ -6,7 +6,7 @@ My background is in languages: a Master's degree in Language Interpretation and 
 
 ## Featured project
 
-### [Paws&Pals](web-development/)
+### [Paws&Pals](web-development/exam-project/)
 
 A responsive multi-page web app for dog adoption, built as my Web Development exam project with **HTML, CSS and vanilla JavaScript** — no frameworks. Data comes from a REST API (MockAPI) via the Fetch API with async/await; it includes simulated authentication, custom form validation, favourites management, responsive layouts for mobile/tablet/desktop, accessibility attributes and SEO metadata.
 
@@ -15,7 +15,7 @@ A responsive multi-page web app for dog adoption, built as my Web Development ex
 | Course | Folder | What is inside |
 | --- | --- | --- |
 | Programming Principles | [`programming-principles/`](programming-principles/) | Python exercises by module: fundamentals, data structures, OOP, files, HTTP/API requests |
-| Web Development | [`web-development/`](web-development/) | HTML/CSS/JavaScript exercises and live labs, leading to the Paws&Pals exam project |
+| Web Development | [`web-development/`](web-development/exam-project/) | HTML/CSS/JavaScript exercises and live labs, leading to the Paws&Pals exam project |
 | Computer Networks | [`computer-networks/`](computer-networks/) | Course notes and materials: network layers, IP/routing, TCP/UDP, security |
 | Computer Architectures | [`computer-architectures/`](computer-architectures/) | Course notes and materials: digital logic, ISA, assembly, parallel architectures |
 | Discrete Mathematics | — | Logic, proofs, graph theory, combinatorics, probability and statistics |
