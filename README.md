@@ -6,7 +6,7 @@ My background is in languages: a Master's degree in Language Interpretation and 
 
 ## Featured project
 
-### [Paws&Pals](https://github.com/sofia-scibilia/Web-Development-exam-project)
+### [Paws&Pals](web-development/)
 
 A responsive multi-page web app for dog adoption, built as my Web Development exam project with **HTML, CSS and vanilla JavaScript** — no frameworks. Data comes from a REST API (MockAPI) via the Fetch API with async/await; it includes simulated authentication, custom form validation, favourites management, responsive layouts for mobile/tablet/desktop, accessibility attributes and SEO metadata.
 
